@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12463a">
+<title>Harga Grosir Lensa</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Grosir Lensa">
+<style>
+:root{--h:#12463a;--h2:#1f6b58;--bg:#f4f6f5;--k:#fff;--t:#17211e;--m:#5c6a65;--g:#d8e0dc;--mrh:#a4301f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+header{background:var(--h);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.in{max-width:680px;margin:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:19px;margin:0}#kapan{font-size:13px;color:#cfe3da}
+.bar button{background:transparent;border:1px solid #7fa899;color:#fff;border-radius:8px;min-height:44px;padding:0 14px}
+main{padding:14px 16px calc(40px + env(safe-area-inset-bottom))}
+.tab{display:grid;grid-template-columns:1fr 1fr;background:#e2e9e5;border-radius:10px;padding:4px;margin-bottom:14px}
+.tab button{border:0;background:none;border-radius:7px;min-height:44px;font-weight:600;color:var(--m)}
+.tab [aria-pressed=true]{background:#fff;color:var(--h)}
+.kotak{background:var(--k);border:1px solid var(--g);border-radius:12px;padding:14px}
+.uk{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
+.uk+.uk{margin-top:10px}.uk span{font-size:13px;color:var(--m)}.uk b{font-size:15px}
+.isi{display:flex;border:1px solid #aebbb5;border-radius:8px;background:#fff;overflow:hidden;min-width:0}
+.isi input{border:0;width:100%;min-width:0;height:46px;padding:0 2px;text-align:center;font-size:17px;outline-offset:-3px}
+.isi button{border:0;border-right:1px solid var(--g);background:#eef3f0;width:40px;flex:none;font-size:21px;font-weight:700;color:var(--h)}
+.isi i{font-style:normal;align-self:center;padding-left:7px;font-weight:700;color:var(--m)}
+.salah{border-color:var(--mrh);box-shadow:0 0 0 1px var(--mrh)}
+.bant{font-size:14px;color:var(--m);margin:10px 0 0}
+.err{color:var(--mrh);font-size:14px;margin:10px 0 0}
+.aksi{display:flex;gap:8px;margin-top:12px}
+.utama{background:var(--h);color:#fff;border:0;border-radius:9px;min-height:48px;font-weight:600;flex:1;padding:0 16px}
+.lain{background:#fff;border:1px solid #aebbb5;border-radius:9px;min-height:48px;padding:0 16px}
+.saring{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.saring button{border:1px solid #aebbb5;background:#fff;border-radius:22px;min-height:40px;padding:0 14px;font-size:14px}
+.saring [aria-pressed=true]{background:var(--h);border-color:var(--h);color:#fff}
+.jml{font-size:14px;color:var(--m);margin:0 0 10px}
+.l{background:#fff;border:1px solid var(--g);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.l h2{font-size:16px;margin:0;line-height:1.3;overflow-wrap:anywhere}.l .s{font-size:14px;color:var(--m);margin:2px 0 0}
+.p{border-top:1px solid var(--g);margin-top:10px;padding-top:10px}
+.p .u{font-size:14px}.p .u+.r{margin-top:4px}.p .r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}
+.p strong{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}.p strong small{display:inline;font-weight:400}.p small{display:block;font-size:13px;color:var(--m);font-variant-numeric:tabular-nums}
+.cat{font-size:14px;margin:8px 0 0}.awas{color:#7a4a00}
+.kosong{text-align:center;color:var(--m);padding:26px 10px}
+#cari{width:100%;height:50px;border:1px solid #aebbb5;border-radius:10px;padding:0 14px;font-size:17px;background:#fff}
+#login{max-width:400px;margin:8vh auto 0}#login label{display:block;font-weight:600;margin-bottom:6px}
+#sandi{width:100%;height:50px;border:1px solid #aebbb5;border-radius:9px;padding:0 12px;font-size:17px}
+</style></head><body>
+<header><div class="in bar"><div><h1>Harga Grosir Lensa</h1><div id="kapan" role="status"></div></div><button id="segar" hidden>Perbarui</button></div></header>
+<main class="in">
+<form id="login" class="kotak" hidden><label for="sandi">Password tim grosir</label>
+<input id="sandi" type="password" autocomplete="current-password"><p class="err" id="lerr" role="alert" hidden></p>
+<div class="aksi"><button class="utama" id="lbtn">Masuk</button></div></form>
+<div id="apl" hidden>
+<div class="tab"><button id="t1" aria-pressed="true">Cari ukuran</button><button id="t2" aria-pressed="false">Cari nama lensa</button></div>
+<form id="fu" class="kotak"><div class="uk" aria-hidden="true"><span></span><span>SPH</span><span>CYL</span><span>ADD</span></div>
+<div class="uk"><b>Kanan</b><div class="isi"><button type="button" id="gR" aria-label="Tanda SPH kanan, minus">−</button><input id="sR" inputmode="decimal" autocomplete="off" aria-label="SPH kanan"></div><div class="isi"><i>−</i><input id="cR" inputmode="decimal" autocomplete="off" aria-label="CYL kanan"></div><div class="isi"><i>+</i><input id="aR" inputmode="decimal" autocomplete="off" aria-label="ADD kanan"></div></div>
+<div class="uk"><b>Kiri</b><div class="isi"><button type="button" id="gL" aria-label="Tanda SPH kiri, minus">−</button><input id="sL" inputmode="decimal" autocomplete="off" aria-label="SPH kiri"></div><div class="isi"><i>−</i><input id="cL" inputmode="decimal" autocomplete="off" aria-label="CYL kiri"></div><div class="isi"><i>+</i><input id="aL" inputmode="decimal" autocomplete="off" aria-label="ADD kiri"></div></div>
+<p class="bant">Ketuk tanda − untuk plus. Boleh ketik 225 untuk 2.25. Kosongkan kiri kalau sama dengan kanan.</p>
+<p class="err" id="uerr" role="alert" hidden></p>
+<div class="aksi"><button class="utama">Cek harga</button><button type="button" class="lain" id="hapus">Hapus</button></div></form>
+<div id="fn" hidden><input id="cari" type="search" autocomplete="off" placeholder="Contoh: blugard 1.67" aria-label="Cari nama lensa"></div>
+<div class="saring" id="sar"></div><div id="hasil" aria-live="polite"></div></div>
+</main>
+<script src="config.js"></script>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),KD='grosir-data',KT='grosir-token';
+const simpan={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),f=n=>(n>0?'+':'')+n.toFixed(2);
+let D=null,token=simpan.g(KT),tab=1,cek=null,sr={jenis:'',stok:''};
+
+/* ---- membaca tulisan kolom Ukuran ---- */
+function urai(t){
+  const o={r:[],plano:/plano/i.test(t),bukanPlano:/selain plano/i.test(t),cyl:null,batas:null,add:null},N='([+-]?\\d+(?:\\.\\d+)?)',R=N+'\\s*s/d\\s*'+N;
+  const sph=t.split(/,\s*(?=tanpa|CYL|SPH\+CYL|ADD)/i),a=sph[0];let m,re=new RegExp(R,'g');
+  while(m=re.exec(a)){const x=+m[1],y=+m[2];o.r.push([Math.min(x,y),Math.max(x,y)])}
+  if(!o.r.length&&o.plano)o.r.push([0,0]);
+  for(const b of sph.slice(1)){
+    if(/^tanpa/i.test(b))o.cyl=[0,0];
+    else if(m=b.match(new RegExp('^SPH\\+CYL.*?'+N)))o.batas=+m[1];
+    else if(m=b.match(new RegExp('^CYL\\s+'+R)))o.cyl=[Math.min(+m[1],+m[2]),Math.max(+m[1],+m[2])];
+    else if(m=b.match(new RegExp('^CYL\\s+s/d\\s*'+N)))o.cyl=[+m[1],0];
+    else if(m=b.match(new RegExp('^ADD\\s+'+R)))o.add=[+m[1],+m[2]];
+  }
+  if(!o.cyl)o.cyl=[0,0];
+  return o.r.length?o:null;
+}
+/* cocok satu mata: null = tidak bisa, [] = pas, [kode biaya] = perlu tambahan */
+const LEBIH=2,CYLMAX=-6;
+function cocok(l,e){
+  const u=l.u;if(!u)return null;const sv=!u.add;
+  if(sv!==(e.a===null))return null;
+  if(u.add&&(e.a<u.add[0]||e.a>u.add[1]))return null;
+  if(u.bukanPlano&&e.s===0)return null;
+  const gosok=/gosok/i.test(l.stok),x=[],minus=u.batas!==null&&u.batas<0;
+  let masuk=u.r.some(r=>e.s>=r[0]&&e.s<=r[1]);
+  if(!masuk){if(!(gosok&&minus&&e.s<u.r[0][0]))return null}
+  if(e.c<u.cyl[0]||e.c>u.cyl[1]){if(!(gosok&&e.c<u.cyl[0]&&e.c>=CYLMAX))return null;x.push('B01')}
+  if(minus&&e.s+e.c<u.batas){if(u.batas-(e.s+e.c)>LEBIH)return null;x.push('B02')}
+  for(const k of x)if(!D.biaya.some(b=>b.kode===k))return null;
+  return x;
+}
+function hasilUkuran(R,L){
+  const g=new Map();
+  D.lensa.forEach(l=>{const k=l.lensa+'|'+l.coating;if(!g.has(k))g.set(k,[]);g.get(k).push(l)});
+  const out=[];
+  g.forEach(ls=>{
+    const st=ls.filter(l=>!/gosok/i.test(l.stok)),rx=ls.filter(l=>/gosok/i.test(l.stok));
+    const pilih=(a,e)=>{let b=null;a.forEach(l=>{const x=cocok(l,e);if(x&&(!b||x.length<b.x.length||(x.length===b.x.length&&l.harga<b.l.harga)))b={l,x}});return b};
+    const buat=(a,b)=>{
+      const kode=[...new Set([...a.x,...b.x])],bi=D.biaya.filter(q=>kode.includes(q.kode));
+      out.push({l:a.l.harga>=b.l.harga?a.l:b.l,dasar:Math.max(a.l.harga,b.l.harga),bi,total:Math.max(a.l.harga,b.l.harga)+bi.reduce((s,q)=>s+q.harga,0)});};
+    const sR=pilih(st,R),sL=pilih(st,L);
+    if(sR&&sL)buat(sR,sL);
+    // tiap index gosok tampil sendiri
+    new Set(rx.map(l=>l.index)).forEach(ix=>{
+      const r=rx.filter(l=>l.index===ix),xR=pilih(r,R),xL=pilih(r,L);
+      if(xR&&xL)buat(xR,xL);
+      // sebelah stok, sebelah RX: keduanya memakai harga RX
+      else if(xR&&sL)buat(xR,{l:xR.l,x:[]});
+      else if(xL&&sR)buat(xL,{l:xL.l,x:[]});
+    });
+  });
+  return out.sort((a,b)=>a.total-b.total);
+}
+/* ---- tampilan ---- */
+const keping=h=>{if(!D.keping)return'';const b=D.keping.map(p=>Math.round(h*p/100/500)*500);return'<small>1 keping '+(b[0]===b[1]?rp(b[0]):rp(b[0])+' – '+rp(b[1]))+'</small>'};
+const harga=h=>'<div class="r"><strong>'+rp(h)+' <small>per pasang</small></strong>'+keping(h)+'</div>';
+const ket=l=>[l.coating,l.index&&'index '+l.index,/gosok/i.test(l.stok)?'Gosok (RX)':l.stok].filter(Boolean).map(esc).join(' · ');
+const lolos=l=>(!sr.jenis||l.jenis===sr.jenis)&&(!sr.stok||l.stok===sr.stok);
+function saring(){
+  const J=tab===1&&cek?(cek.R.a===null?[]:['Bifokal','Progresif']):['Single vision','Bifokal','Progresif'];
+  if(sr.jenis&&!J.includes(sr.jenis))sr.jenis='';
+  const b=(k,v,t)=>`<button data-k="${k}" data-v="${v}" aria-pressed="${sr[k]===v}">${t}</button>`;
+  $('sar').innerHTML=J.map(j=>b('jenis',j,j)).join('')+b('stok','Stok','Stok')+b('stok','Gosok','Gosok (RX)');
+  $('sar').hidden=tab===1&&!cek;
+}
+function gambar(){
+  saring();const H=$('hasil');
+  if(!D.lensa.length){H.innerHTML='<p class="kosong">Belum ada harga yang diisi di sheet.</p>';return}
+  if(tab===1){
+    if(!cek){H.innerHTML='';return}
+    const a=hasilUkuran(cek.R,cek.L).filter(x=>lolos(x.l)),beda=cek.R.s!==cek.L.s||cek.R.c!==cek.L.c||cek.R.a!==cek.L.a;
+    const e=x=>'SPH '+f(x.s)+(x.c?' CYL '+f(x.c):'')+(x.a!==null?' ADD '+f(x.a):'');
+    H.innerHTML='<p class="jml">'+a.length+' pilihan untuk '+(beda?'kanan '+e(cek.R)+', kiri '+e(cek.L):e(cek.R))+', dari yang termurah</p>'+(a.length?a.map(x=>`<article class="l"><h2>${esc(x.l.lensa)}</h2><p class="s">${ket(x.l)}</p><div class="p"><div class="u">${x.bi.length?esc('Harga '+rp(x.dasar))+x.bi.map(q=>'<br>+ '+esc(q.nama)+' '+rp(q.harga)).join(''):esc(x.l.jenis)+(beda&&x.l.stok==='Stok'&&x.l.jenis!=='Single vision'?'. Ukuran kanan dan kiri beda, tanyakan dulu stoknya.':'')}</div>${harga(x.total)}</div>${x.bi.length?'<p class="cat awas">Di luar batas ukuran biasa. Pastikan dulu ke DOMAS.</p>':''}${x.l.catatan?'<p class="cat">'+esc(x.l.catatan)+'</p>':''}</article>`).join(''):'<p class="kosong">Tidak ada lensa grosir untuk ukuran ini. Coba matikan saringan, atau tanyakan ke pengurus grosir.</p>');
+  }else{
+    const q=$('cari').value.toLowerCase().trim().split(/\s+/).filter(Boolean),g=new Map();
+    D.lensa.filter(l=>lolos(l)&&q.every(w=>(l.lensa+' '+l.coating+' '+l.index+' '+l.jenis+' '+l.stok+' '+l.catatan).toLowerCase().includes(w))).forEach(l=>{const k=[l.lensa,l.coating,l.index,l.stok].join('|');if(!g.has(k))g.set(k,[]);g.get(k).push(l)});
+    H.innerHTML='<p class="jml">'+g.size+' lensa</p>'+(g.size?[...g.values()].map(a=>`<article class="l"><h2>${esc(a[0].lensa)}</h2><p class="s">${ket(a[0])} · ${esc(a[0].jenis)}</p>${a.map(l=>`<div class="p"><div class="u">${esc(l.ukuran)}</div>${harga(l.harga)}</div>`).join('')}${a[0].catatan?'<p class="cat">'+esc(a[0].catatan)+'</p>':''}</article>`).join(''):'<p class="kosong">Lensa tidak ditemukan. Coba kata yang lebih pendek.</p>')+
+    (D.biaya.length&&!q.length?'<article class="l"><h2>Biaya tambahan</h2>'+D.biaya.map(b=>`<div class="p"><div class="u">${esc(b.nama)}${b.ket?'<small>'+esc(b.ket)+'</small>':''}</div><div class="r"><strong>${rp(b.harga)} <small>per pasang</small></strong></div></div>`).join('')+'</article>':'');
+  }
+}
+const jam=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function pakai(d){D=d;D.lensa.forEach(l=>l.u=urai(l.ukuran));$('login').hidden=true;$('apl').hidden=false;$('segar').hidden=false;gambar()}
+function keluar(p){D=null;cek=null;token=null;simpan.d(KD);simpan.d(KT);$('hasil').innerHTML='';$('apl').hidden=true;$('segar').hidden=true;$('login').hidden=false;$('kapan').textContent='';galat(p)}
+function galat(p){$('lerr').textContent=p||'';$('lerr').hidden=!p}
+async function kirim(o){const r=await fetch(ALAMAT_SERVER,{method:'POST',body:JSON.stringify(o)});if(!r.ok)throw 0;return r.json()}
+let sibuk=false;
+async function segarkan(){
+  if(!token||sibuk)return;sibuk=true;$('segar').disabled=true;$('kapan').textContent='Memperbarui harga…';
+  try{const h=await kirim({aksi:'data',token});
+    if(h.data){simpan.s(KD,JSON.stringify(h.data));pakai(h.data);$('kapan').textContent='Harga per '+jam(h.data.waktu)}
+    else if(h.galat==='masuk_lagi'||h.galat==='belum_siap')keluar('Password sudah diganti. Masukkan password yang baru.');
+    else throw 0;
+  }catch(e){if(D)$('kapan').textContent='Tidak tersambung. Harga per '+jam(D.waktu)}
+  sibuk=false;$('segar').disabled=false;
+}
+$('login').onsubmit=async e=>{e.preventDefault();const s=$('sandi').value.trim();if(!s)return galat('Isi password dulu.');
+  $('lbtn').disabled=true;$('lbtn').textContent='Memeriksa…';galat('');
+  try{const h=await kirim({aksi:'masuk',sandi:s});
+    if(h.token){token=h.token;simpan.s(KT,token);simpan.s(KD,JSON.stringify(h.data));$('sandi').value='';pakai(h.data);$('kapan').textContent='Harga per '+jam(h.data.waktu)}
+    else galat({sandi:'Password salah.',tunggu:'Terlalu banyak percobaan. Coba lagi 10 menit lagi.',belum_siap:'Password belum diisi di tab Pengaturan, atau kurang dari 8 karakter.'}[h.galat]||'Server bermasalah: '+(h.pesan||h.galat));
+  }catch(x){galat(/^https:/.test(ALAMAT_SERVER)?'Tidak tersambung ke server. Periksa internet, lalu coba lagi.':'Alamat server belum diisi di config.js.')}
+  $('lbtn').disabled=false;$('lbtn').textContent='Masuk'};
+const tanda={R:-1,L:-1};
+['R','L'].forEach(m=>$('g'+m).onclick=()=>{tanda[m]*=-1;tandai(m)});
+function tandai(m){$('g'+m).textContent=tanda[m]<0?'−':'+';$('g'+m).setAttribute('aria-label','Tanda SPH '+(m==='R'?'kanan':'kiri')+', '+(tanda[m]<0?'minus':'plus'))}
+function baca(id,maks){const el=$(id),t=el.value.trim().replace(',','.');el.parentNode.classList.remove('salah');if(!t)return null;
+  let n=/^\d+(\.\d+)?$/.test(t)?+t:NaN;if(!t.includes('.')&&n>=25)n/=100;
+  if(!(n<=maks)||Math.round(n*4)!==n*4){el.parentNode.classList.add('salah');return NaN}el.value=n.toFixed(2);return n}
+$('fu').onsubmit=e=>{e.preventDefault();const o={};let salah=false;
+  ['R','L'].forEach(m=>{const s=baca('s'+m,24),c=baca('c'+m,10),a=baca('a'+m,4);if([s,c,a].some(Number.isNaN))salah=true;o[m]={s,c,a}});
+  const p=t=>{$('uerr').textContent=t;$('uerr').hidden=!t};
+  if(salah){cek=null;gambar();return p('Periksa kotak merah. Ukuran harus kelipatan 0.25.')}
+  const ada=m=>o[m].s!==null||o[m].c!==null||o[m].a!==null;
+  if(!ada('R')&&!ada('L')){cek=null;gambar();return p('Isi ukuran dulu. Untuk plano, ketik 0.')}
+  const jadi=(m,add)=>({s:(o[m].s||0)*tanda[m]+0,c:o[m].c?-o[m].c:0,a:(o[m].a??add)||null});
+  const add=o.R.a??o.L.a;
+  const kiriAda=o.L.s!==null||o.L.c!==null,kananAda=o.R.s!==null||o.R.c!==null;
+  let R=kananAda?jadi('R',add):null,L=kiriAda?jadi('L',add):null;
+  if(!R&&!L)R=jadi('R',add);
+  if(!L)L=o.L.a!==null&&R?{...R,a:o.L.a||null}:R;if(!R)R=o.R.a!==null?{...L,a:o.R.a||null}:L;
+  p('');cek={R,L};gambar();document.activeElement.blur();$('sar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('hapus').onclick=()=>{$('fu').reset();['R','L'].forEach(m=>{tanda[m]=-1;tandai(m)});document.querySelectorAll('.salah').forEach(x=>x.classList.remove('salah'));$('uerr').hidden=true;cek=null;gambar();$('sR').focus()};
+$('sar').onclick=e=>{const b=e.target.closest('button');if(!b)return;sr[b.dataset.k]=sr[b.dataset.k]===b.dataset.v?'':b.dataset.v;gambar()};
+$('cari').oninput=gambar;
+[1,2].forEach(n=>$('t'+n).onclick=()=>{tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('fu').hidden=n!==1;$('fn').hidden=n!==2;gambar()});
+$('segar').onclick=segarkan;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&Date.now()-D.waktu>60000)segarkan()});
+let lama=null;try{lama=JSON.parse(simpan.g(KD))}catch(e){}
+if(token&&lama){pakai(lama);$('kapan').textContent='Harga per '+jam(lama.waktu);segarkan()}else{$('login').hidden=false}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
