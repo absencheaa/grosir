@@ -50,8 +50,8 @@ main{padding:14px 16px calc(40px + env(safe-area-inset-bottom))}
 </style></head><body>
 <header><div class="in bar"><div><h1>Harga Grosir Lensa</h1><div id="kapan" role="status"></div></div><button id="segar" hidden>Perbarui</button></div></header>
 <main class="in">
-<form id="login" class="kotak" hidden><label for="sandi">Password tim grosir</label>
-<input id="sandi" type="password" autocomplete="current-password"><p class="err" id="lerr" role="alert" hidden></p>
+<form id="login" class="kotak" hidden><input type="text" name="username" value="Grosir Lensa" autocomplete="username" hidden><label for="sandi">Password tim grosir</label>
+<input id="sandi" type="password" name="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><p class="bant">Cukup sekali di HP ini. Berikutnya langsung masuk.</p><p class="err" id="lerr" role="alert" hidden></p>
 <div class="aksi"><button class="utama" id="lbtn">Masuk</button></div></form>
 <div id="apl" hidden>
 <div class="tab"><button id="t1" aria-pressed="true">Cari ukuran</button><button id="t2" aria-pressed="false">Cari nama lensa</button></div>
@@ -172,8 +172,8 @@ async function segarkan(){
 $('login').onsubmit=async e=>{e.preventDefault();const s=$('sandi').value.trim();if(!s)return galat('Isi password dulu.');
   $('lbtn').disabled=true;$('lbtn').textContent='Memeriksa…';galat('');
   try{const h=await kirim({aksi:'masuk',sandi:s});
-    if(h.token){token=h.token;simpan.s(KT,token);simpan.s(KD,JSON.stringify(h.data));$('sandi').value='';pakai(h.data);$('kapan').textContent='Harga per '+jam(h.data.waktu)}
-    else galat({sandi:'Password salah.',tunggu:'Terlalu banyak percobaan. Coba lagi 10 menit lagi.',belum_siap:'Password belum diisi di tab Pengaturan, atau kurang dari 8 karakter.'}[h.galat]||'Server bermasalah: '+(h.pesan||h.galat));
+    if(h.token){token=h.token;simpan.s(KT,token);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});simpan.s(KD,JSON.stringify(h.data));$('sandi').value='';pakai(h.data);$('kapan').textContent='Harga per '+jam(h.data.waktu)}
+    else galat({sandi:'Password salah.',tunggu:'Terlalu banyak percobaan. Coba lagi 10 menit lagi.',belum_siap:'Password belum diisi di tab Pengaturan.'}[h.galat]||'Server bermasalah: '+(h.pesan||h.galat));
   }catch(x){galat(/^https:/.test(ALAMAT_SERVER)?'Tidak tersambung ke server. Periksa internet, lalu coba lagi.':'Alamat server belum diisi di config.js.')}
   $('lbtn').disabled=false;$('lbtn').textContent='Masuk'};
 const tanda={R:-1,L:-1};
@@ -202,6 +202,6 @@ $('cari').oninput=gambar;
 $('segar').onclick=segarkan;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&Date.now()-D.waktu>60000)segarkan()});
 let lama=null;try{lama=JSON.parse(simpan.g(KD))}catch(e){}
-if(token&&lama){pakai(lama);$('kapan').textContent='Harga per '+jam(lama.waktu);segarkan()}else{$('login').hidden=false}
+if(token&&lama){pakai(lama);$('kapan').textContent='Harga per '+jam(lama.waktu);segarkan()}else if(token){$('kapan').textContent='Memuat harga…';segarkan().then(()=>{if(!D&&token){$('kapan').textContent='Tidak tersambung. Periksa internet, lalu tekan Perbarui.';$('segar').hidden=false}})}else{$('login').hidden=false}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
