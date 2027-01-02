@@ -21,8 +21,10 @@ main{padding:14px 16px calc(40px + env(safe-area-inset-bottom))}
 .tab button{border:0;background:none;border-radius:7px;min-height:44px;font-weight:600;color:var(--m)}
 .tab [aria-pressed=true]{background:#fff;color:var(--h)}
 .kotak{background:var(--k);border:1px solid var(--g);border-radius:12px;padding:14px}
-.uk{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
-.uk+.uk{margin-top:10px}.uk span{font-size:13px;color:var(--m)}.uk b{font-size:15px}
+.mata{border:0;padding:0;margin:0 0 12px;min-width:0}.mata legend{font-weight:700;padding:0;font-size:15px}
+.uk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,.85fr) minmax(0,1.1fr);gap:2px 6px;align-items:center}.uk span{font-size:12px;color:var(--m)}
+.lbl{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}.teks{width:100%;height:46px;border:1px solid #aebbb5;border-radius:8px;padding:0 12px;background:#fff}
+.salin{width:100%;margin-top:12px;min-height:44px;border:1px solid var(--h);background:#fff;color:var(--h);border-radius:9px;font-weight:600}.salin.ok{background:#e2f0ea}.salin.gagal{border-color:var(--mrh);color:var(--mrh)}
 .isi{display:flex;border:1px solid #aebbb5;border-radius:8px;background:#fff;overflow:hidden;min-width:0}
 .isi input{border:0;width:100%;min-width:0;height:46px;padding:0 2px;text-align:center;font-size:17px;outline-offset:-3px}
 .isi button{border:0;border-right:1px solid var(--g);background:#eef3f0;width:40px;flex:none;font-size:21px;font-weight:700;color:var(--h)}
@@ -55,10 +57,12 @@ main{padding:14px 16px calc(40px + env(safe-area-inset-bottom))}
 <div class="aksi"><button class="utama" id="lbtn">Masuk</button></div></form>
 <div id="apl" hidden>
 <div class="tab"><button id="t1" aria-pressed="true">Cari ukuran</button><button id="t2" aria-pressed="false">Cari nama lensa</button></div>
-<form id="fu" class="kotak"><div class="uk" aria-hidden="true"><span></span><span>SPH</span><span>CYL</span><span>ADD</span></div>
-<div class="uk"><b>Kanan</b><div class="isi"><button type="button" id="gR" aria-label="Tanda SPH kanan, minus">−</button><input id="sR" inputmode="decimal" autocomplete="off" aria-label="SPH kanan"></div><div class="isi"><i>−</i><input id="cR" inputmode="decimal" autocomplete="off" aria-label="CYL kanan"></div><div class="isi"><i>+</i><input id="aR" inputmode="decimal" autocomplete="off" aria-label="ADD kanan"></div></div>
-<div class="uk"><b>Kiri</b><div class="isi"><button type="button" id="gL" aria-label="Tanda SPH kiri, minus">−</button><input id="sL" inputmode="decimal" autocomplete="off" aria-label="SPH kiri"></div><div class="isi"><i>−</i><input id="cL" inputmode="decimal" autocomplete="off" aria-label="CYL kiri"></div><div class="isi"><i>+</i><input id="aL" inputmode="decimal" autocomplete="off" aria-label="ADD kiri"></div></div>
+<form id="fu" class="kotak" autocomplete="off"><fieldset class="mata"><legend>Kanan</legend><div class="uk"><span aria-hidden="true">SPH</span><span aria-hidden="true">CYL</span><span aria-hidden="true">AXIS</span><span aria-hidden="true">ADD</span>
+<div class="isi"><button type="button" id="gR" aria-label="Tanda SPH kanan, minus">−</button><input id="sR" inputmode="decimal" autocomplete="off" aria-label="SPH kanan"></div><div class="isi"><i>−</i><input id="cR" inputmode="decimal" autocomplete="off" aria-label="CYL kanan"></div><div class="isi"><input id="xR" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Axis kanan"></div><div class="isi"><i>+</i><input id="aR" inputmode="decimal" autocomplete="off" aria-label="ADD kanan"></div></div></fieldset>
+<fieldset class="mata"><legend>Kiri</legend><div class="uk"><span aria-hidden="true">SPH</span><span aria-hidden="true">CYL</span><span aria-hidden="true">AXIS</span><span aria-hidden="true">ADD</span>
+<div class="isi"><button type="button" id="gL" aria-label="Tanda SPH kiri, minus">−</button><input id="sL" inputmode="decimal" autocomplete="off" aria-label="SPH kiri"></div><div class="isi"><i>−</i><input id="cL" inputmode="decimal" autocomplete="off" aria-label="CYL kiri"></div><div class="isi"><input id="xL" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Axis kiri"></div><div class="isi"><i>+</i><input id="aL" inputmode="decimal" autocomplete="off" aria-label="ADD kiri"></div></div></fieldset>
 <p class="bant">Ketuk tanda − untuk plus. Boleh ketik 225 untuk 2.25. Kosongkan kiri kalau sama dengan kanan.</p>
+<label class="lbl" for="nama">Nama customer (tidak wajib)</label><input id="nama" class="teks" maxlength="60" autocomplete="off">
 <p class="err" id="uerr" role="alert" hidden></p>
 <div class="aksi"><button class="utama">Cek harga</button><button type="button" class="lain" id="hapus">Hapus</button></div></form>
 <div id="fn" hidden><input id="cari" type="search" autocomplete="off" placeholder="Contoh: blugard 1.67" aria-label="Cari nama lensa"></div>
@@ -145,8 +149,8 @@ function gambar(){
   if(tab===1){
     if(!cek){H.innerHTML='';return}
     const a=hasilUkuran(cek.R,cek.L).filter(x=>lolos(x.l)),beda=cek.R.s!==cek.L.s||cek.R.c!==cek.L.c||cek.R.a!==cek.L.a;
-    const e=x=>'SPH '+f(x.s)+(x.c?' CYL '+f(x.c):'')+(x.a!==null?' ADD '+f(x.a):'');
-    H.innerHTML='<p class="jml">'+a.length+' pilihan untuk '+(beda?'kanan '+e(cek.R)+', kiri '+e(cek.L):e(cek.R))+', dari yang termurah</p>'+(a.length?a.map(x=>`<article class="l"><h2>${esc(x.l.lensa)}</h2><p class="s">${ket(x.l)}</p><div class="p"><div class="u">${x.bi.length?esc('Harga '+rp(x.dasar))+x.bi.map(q=>'<br>+ '+esc(q.nama)+' '+rp(q.harga)).join(''):esc(x.l.jenis)+(beda&&x.l.stok==='Stok'&&x.l.jenis!=='Single vision'?'. Ukuran kanan dan kiri beda, tanyakan dulu stoknya.':'')}</div>${harga(x.total)}</div>${x.bi.length?'<p class="cat awas">Di luar batas ukuran biasa. Pastikan dulu ke DOMAS.</p>':''}${x.l.catatan?'<p class="cat">'+esc(x.l.catatan)+'</p>':''}</article>`).join(''):'<p class="kosong">Tidak ada lensa grosir untuk ukuran ini. Coba matikan saringan, atau tanyakan ke pengurus grosir.</p>');
+    const e=x=>'SPH '+f(x.s)+(x.c?' CYL '+f(x.c)+(x.x?' X '+x.x:''):'')+(x.a!==null?' ADD '+f(x.a):'');
+    H.innerHTML='<p class="jml">'+a.length+' pilihan untuk '+(beda?'kanan '+e(cek.R)+', kiri '+e(cek.L):e(cek.R))+', dari yang termurah</p>'+(a.length?(terakhir=a).map((x,i)=>`<article class="l"><h2>${esc(x.l.lensa)}</h2><p class="s">${ket(x.l)}</p><div class="p"><div class="u">${x.bi.length?esc('Harga '+rp(x.dasar))+x.bi.map(q=>'<br>+ '+esc(q.nama)+' '+rp(q.harga)).join(''):esc(x.l.jenis)+(beda&&x.l.stok==='Stok'&&x.l.jenis!=='Single vision'?'. Ukuran kanan dan kiri beda, tanyakan dulu stoknya.':'')}</div>${harga(x.total)}</div>${x.bi.length?'<p class="cat awas">Di luar batas ukuran biasa. Pastikan dulu ke DOMAS.</p>':''}${x.l.catatan?'<p class="cat">'+esc(x.l.catatan)+'</p>':''}<button type="button" class="salin" data-i="${i}">Salin untuk WA</button></article>`).join(''):'<p class="kosong">Tidak ada lensa grosir untuk ukuran ini. Coba matikan saringan, atau tanyakan ke pengurus grosir.</p>');
   }else{
     const q=$('cari').value.toLowerCase().trim().split(/\s+/).filter(Boolean),g=new Map();
     D.lensa.filter(l=>lolos(l)&&q.every(w=>(l.lensa+' '+l.coating+' '+l.index+' '+l.jenis+' '+l.stok+' '+l.catatan).toLowerCase().includes(w))).forEach(l=>{const k=[l.lensa,l.coating,l.index,l.stok].join('|');if(!g.has(k))g.set(k,[]);g.get(k).push(l)});
@@ -154,6 +158,21 @@ function gambar(){
     (D.biaya.length&&!q.length?'<article class="l"><h2>Biaya tambahan</h2>'+D.biaya.map(b=>`<div class="p"><div class="u">${esc(b.nama)}${b.ket?'<small>'+esc(b.ket)+'</small>':''}</div><div class="r"><strong>${rp(b.harga)} <small>per pasang</small></strong></div></div>`).join('')+'</article>':'');
   }
 }
+let terakhir=[];
+function teksWA(l){
+  const e=x=>(x.s===0&&!x.c?'Plano':'SPH '+f(x.s))+(x.c?' CYL '+f(x.c)+(x.x?' AXIS '+x.x:''):'')+(x.a!==null?' ADD '+f(x.a):''),n=$('nama').value.trim();
+  return [n&&'Customer: '+n,'Lensa: '+l.lensa,l.coating&&'Coating: '+l.coating,l.index&&'Index: '+l.index,'Jenis: '+l.jenis+', '+(/gosok/i.test(l.stok)?'Gosok (RX)':l.stok),'R: '+e(cek.R),'L: '+e(cek.L)].filter(Boolean).join('\n');
+}
+async function salin(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok;
+}
+$('hasil').onclick=async e=>{const b=e.target.closest('.salin');if(!b||!cek)return;
+  let t,k='ok';
+  if(['R','L'].some(m=>$('x'+m).parentNode.classList.contains('salah'))){t='Axis salah. Periksa kotak merah.';k='gagal'}
+  else if(!await salin(teksWA(terakhir[b.dataset.i].l))){t='Gagal menyalin. Coba lagi.';k='gagal'}
+  else t=[cek.R,cek.L].some(x=>x.c&&!x.x)?'Tersalin, tapi axis belum diisi':'Tersalin. Tempel di WA';
+  b.textContent=t;b.className='salin '+k;clearTimeout(b.w);b.w=setTimeout(()=>{b.textContent='Salin untuk WA';b.className='salin'},3000)};
 const jam=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 function pakai(d){D=d;D.lensa.forEach(l=>l.u=urai(l.ukuran));$('login').hidden=true;$('apl').hidden=false;$('segar').hidden=false;gambar()}
 function keluar(p){D=null;cek=null;token=null;simpan.d(KD);simpan.d(KT);$('hasil').innerHTML='';$('apl').hidden=true;$('segar').hidden=true;$('login').hidden=false;$('kapan').textContent='';galat(p)}
@@ -177,11 +196,22 @@ $('login').onsubmit=async e=>{e.preventDefault();const s=$('sandi').value.trim()
   }catch(x){galat(/^https:/.test(ALAMAT_SERVER)?'Tidak tersambung ke server. Periksa internet, lalu coba lagi.':'Alamat server belum diisi di config.js.')}
   $('lbtn').disabled=false;$('lbtn').textContent='Masuk'};
 const tanda={R:-1,L:-1};
-['R','L'].forEach(m=>$('g'+m).onclick=()=>{tanda[m]*=-1;tandai(m)});
+['R','L'].forEach(m=>$('g'+m).onclick=()=>{tanda[m]*=-1;tandai(m);basi()});
 function tandai(m){$('g'+m).textContent=tanda[m]<0?'−':'+';$('g'+m).setAttribute('aria-label','Tanda SPH '+(m==='R'?'kanan':'kiri')+', '+(tanda[m]<0?'minus':'plus'))}
 function baca(id,maks){const el=$(id),t=el.value.trim().replace(',','.');el.parentNode.classList.remove('salah');if(!t)return null;
   let n=/^\d+(\.\d+)?$/.test(t)?+t:NaN;if(!t.includes('.')&&n>=25)n/=100;
   if(!(n<=maks)||Math.round(n*4)!==n*4){el.parentNode.classList.add('salah');return NaN}el.value=n.toFixed(2);return n}
+function bacaAxis(m){const el=$('x'+m),t=el.value.trim();el.parentNode.classList.remove('salah');if(!t)return null;
+  const n=/^\d+$/.test(t)?+t:NaN;if(!(n<=180)){el.parentNode.classList.add('salah');return null}return n||180}
+function pasangAxis(){const r=bacaAxis('R'),l=bacaAxis('L');if(!cek)return;const k=cek.kiriSama,n=cek.kananSama;
+  cek.R={...cek.R,x:r??(n?l:null)};cek.L={...cek.L,x:l??(k?r:null)}}
+['R','L'].forEach(m=>$('x'+m).oninput=()=>{pasangAxis();if(cek)gambar()});
+// ADD kiri mengikuti kanan sampai kiri diubah sendiri
+let addKiriSendiri=false;
+$('aL').addEventListener('input',()=>{addKiriSendiri=$('aL').value.trim()!==''});
+$('aR').addEventListener('input',()=>{if(!addKiriSendiri){$('aL').value=$('aR').value;$('aL').parentNode.classList.remove('salah')}});
+function basi(){if(!cek)return;cek=null;gambar();$('hasil').innerHTML='<p class="kosong">Ukuran berubah. Tekan Cek harga lagi.</p>'}
+['s','c','a'].forEach(k=>['R','L'].forEach(m=>$(k+m).addEventListener('input',basi)));
 $('fu').onsubmit=e=>{e.preventDefault();const o={};let salah=false;
   ['R','L'].forEach(m=>{const s=baca('s'+m,24),c=baca('c'+m,10),a=baca('a'+m,4);if([s,c,a].some(Number.isNaN))salah=true;o[m]={s,c,a}});
   const p=t=>{$('uerr').textContent=t;$('uerr').hidden=!t};
@@ -194,8 +224,8 @@ $('fu').onsubmit=e=>{e.preventDefault();const o={};let salah=false;
   let R=kananAda?jadi('R',add):null,L=kiriAda?jadi('L',add):null;
   if(!R&&!L)R=jadi('R',add);
   if(!L)L=o.L.a!==null&&R?{...R,a:o.L.a||null}:R;if(!R)R=o.R.a!==null?{...L,a:o.R.a||null}:L;
-  p('');cek={R,L};gambar();document.activeElement.blur();$('sar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-$('hapus').onclick=()=>{$('fu').reset();['R','L'].forEach(m=>{tanda[m]=-1;tandai(m)});document.querySelectorAll('.salah').forEach(x=>x.classList.remove('salah'));$('uerr').hidden=true;cek=null;gambar();$('sR').focus()};
+  p('');cek={R,L,kiriSama:!kiriAda,kananSama:!kananAda};pasangAxis();if(document.querySelector('.salah'))p('Axis harus angka 1 sampai 180.');gambar();document.activeElement.blur();$('sar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('hapus').onclick=()=>{$('fu').reset();addKiriSendiri=false;['R','L'].forEach(m=>{tanda[m]=-1;tandai(m)});document.querySelectorAll('.salah').forEach(x=>x.classList.remove('salah'));$('uerr').hidden=true;cek=null;gambar();$('sR').focus()};
 $('sar').onclick=e=>{const b=e.target.closest('button');if(!b)return;sr[b.dataset.k]=sr[b.dataset.k]===b.dataset.v?'':b.dataset.v;gambar()};
 $('cari').oninput=gambar;
 [1,2].forEach(n=>$('t'+n).onclick=()=>{tab=n;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('fu').hidden=n!==1;$('fn').hidden=n!==2;gambar()});
